@@ -1,0 +1,113 @@
+/* 1. Configuración básica para que se adapte */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh; /* Permite que crezca si hace falta */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #154D71, #1C6EA4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden; /* Evita que se mueva a los lados */
+}
+
+/* 2. La "Caja" blanca */
+.container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px 20px; /* Menos relleno a los lados para celulares */
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    
+    /* ESTO ES LO IMPORTANTE PARA CELULAR: */
+    width: 85%; /* Ocupa el 85% del ancho de la pantalla */
+    max-width: 400px; /* Pero no se hace gigante en PC */
+    margin: 20px auto; /* Un poco de aire arriba y abajo */
+}
+
+/* 3. Textos ajustables */
+h1 {
+    color: #154D71;
+    margin-bottom: 15px;
+    font-size: 1.5rem; /* Un poco más pequeño para que quepa */
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* 4. El campo de contraseña */
+input {
+    padding: 12px;
+    width: 100%; /* Que ocupe todo el ancho disponible de la caja */
+    box-sizing: border-box; /* Para que el padding no deforme el ancho */
+    margin-top: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px; /* Evita que el iPhone haga zoom al escribir */
+    text-align: center;
+}
+
+input:focus {
+    border-color: #1C6EA4;
+}
+
+/* 5. El Botón */
+button {
+    margin-top: 20px;
+    background-color: #154D71;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(21, 77, 113, 0.4);
+    animation: latido 1.5s infinite;
+    -webkit-tap-highlight-color: transparent; /* Quita el cuadro azul al tocar en Android */
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+#error-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important; /* El !important asegura que se oculte sí o sí */
+}
+
+.heart {
+    font-size: 3rem;
+    margin-top: 20px;
+    color: #d32f2f;
+    animation: latido 1s infinite;
+}
+
+/* --- REGLAS ESPECIALES PARA PANTALLAS PEQUEÑAS --- */
+@media (max-height: 600px) {
+    /* Si el celular es chaparrito o sale el teclado */
+    .container {
+        padding: 15px;
+        margin-top: 10px;
+    }
+    h1 {
+        font-size: 1.3rem;
+    }
+    .heart {
+        font-size: 2rem;
+        margin-top: 10px;
+    }
+}
